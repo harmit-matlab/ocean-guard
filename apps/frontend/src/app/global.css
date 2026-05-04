@@ -1,0 +1,314 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Semantic Colors (OKLCH) */
+  --color-background: oklch(10% 0.03 250);
+  --color-foreground: oklch(97% 0.005 200);
+
+  --color-card: oklch(14% 0.04 240);
+  --color-card-foreground: oklch(97% 0.005 200);
+
+  --color-popover: oklch(14% 0.04 240);
+  --color-popover-foreground: oklch(97% 0.005 200);
+
+  --color-primary: oklch(72% 0.16 195);
+  --color-primary-foreground: oklch(10% 0.03 250);
+
+  --color-secondary: oklch(18% 0.04 240);
+  --color-secondary-foreground: oklch(90% 0.01 200);
+
+  --color-muted: oklch(20% 0.03 240);
+  --color-muted-foreground: oklch(60% 0.04 220);
+
+  --color-accent: oklch(80% 0.12 190);
+  --color-accent-foreground: oklch(10% 0.03 250);
+
+  --color-destructive: oklch(55% 0.22 25);
+  --color-destructive-foreground: oklch(100% 0 0);
+
+  --color-border: oklch(22% 0.04 240);
+  --color-input: oklch(22% 0.04 240);
+  --color-ring: oklch(72% 0.16 195);
+
+  --color-success: oklch(55% 0.15 145);
+  --color-success-foreground: oklch(100% 0 0);
+
+  --color-warning: oklch(75% 0.15 85);
+  --color-warning-foreground: oklch(25% 0.05 85);
+
+  /* Sidebar */
+  --color-sidebar: oklch(12% 0.04 245);
+  --color-sidebar-foreground: oklch(65% 0.06 210);
+  --color-sidebar-primary: oklch(72% 0.16 195);
+  --color-sidebar-primary-foreground: oklch(10% 0.03 250);
+  --color-sidebar-accent: oklch(18% 0.04 240);
+  --color-sidebar-accent-foreground: oklch(97% 0.005 200);
+  --color-sidebar-border: oklch(20% 0.04 240);
+  --color-sidebar-ring: oklch(72% 0.16 195);
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.5s ease-in-out;
+  --animate-wave: wave 8s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+  --animate-count-up: count-up 2s ease-out forwards;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes wave {
+    0%, 100% {
+      transform: translateX(0) scaleY(1);
+    }
+    50% {
+      transform: translateX(-25px) scaleY(1.05);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(
+      135deg,
+      oklch(72% 0.16 195),
+      oklch(55% 0.18 220)
+    );
+  }
+
+  .gradient-ocean {
+    background: linear-gradient(
+      135deg,
+      oklch(15% 0.05 250),
+      oklch(25% 0.08 230),
+      oklch(55% 0.15 210)
+    );
+  }
+
+  .gradient-ocean-deep {
+    background: linear-gradient(
+      180deg,
+      oklch(10% 0.03 250),
+      oklch(20% 0.06 235),
+      oklch(35% 0.1 220)
+    );
+  }
+
+  .gradient-aqua {
+    background: linear-gradient(
+      135deg,
+      oklch(72% 0.16 195),
+      oklch(65% 0.14 200),
+      oklch(55% 0.12 210)
+    );
+  }
+
+  .gradient-surface {
+    background: linear-gradient(
+      180deg,
+      oklch(14% 0.04 240),
+      oklch(10% 0.03 250)
+    );
+  }
+
+  .gradient-glow {
+    background: radial-gradient(
+      ellipse at 50% 0%,
+      oklch(72% 0.16 195 / 0.15),
+      transparent 60%
+    );
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      180deg,
+      oklch(10% 0.03 250 / 0.3),
+      oklch(10% 0.03 250 / 0.7),
+      oklch(10% 0.03 250 / 0.95)
+    );
+  }
+
+  .gradient-card-aqua {
+    background: linear-gradient(
+      135deg,
+      oklch(72% 0.16 195),
+      oklch(65% 0.14 210)
+    );
+  }
+
+  .gradient-card-blue {
+    background: linear-gradient(
+      135deg,
+      oklch(55% 0.18 250),
+      oklch(45% 0.15 230)
+    );
+  }
+
+  .gradient-card-teal {
+    background: linear-gradient(
+      135deg,
+      oklch(60% 0.14 185),
+      oklch(50% 0.12 195)
+    );
+  }
+
+  .gradient-card-green {
+    background: linear-gradient(
+      135deg,
+      oklch(55% 0.15 145),
+      oklch(50% 0.18 160)
+    );
+  }
+
+  .gradient-card-purple {
+    background: linear-gradient(
+      135deg,
+      oklch(55% 0.18 280),
+      oklch(50% 0.2 300)
+    );
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 60px -12px oklch(72% 0.16 195 / 0.25);
+  }
+
+  .shadow-ocean {
+    box-shadow: 0 4px 30px -8px oklch(72% 0.16 195 / 0.3);
+  }
+
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .glass-hover {
+    @apply hover:bg-card/80 hover:border-border transition-all duration-200;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      oklch(72% 0.16 195),
+      oklch(80% 0.12 190),
+      oklch(65% 0.14 210)
+    );
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      oklch(72% 0.16 195),
+      oklch(55% 0.18 220)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .glow {
+    box-shadow: 0 0 60px -12px oklch(72% 0.16 195 / 0.25);
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-in-out;
+  }
+
+  .animate-wave {
+    animation: wave 8s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .wave-divider svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
